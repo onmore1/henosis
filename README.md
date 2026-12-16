@@ -160,6 +160,8 @@ selected (click a project card to switch).
 - One person edits a project at a time; a save made while a friend edits is
   kept as a conflict copy, never lost.
 - A `.flp` with audio recorded inside it (Edison, Slicex) is uploaded whole
+
+enjoy! :)
   on every save.
 - No installer yet; the exe is the whole app.
 
