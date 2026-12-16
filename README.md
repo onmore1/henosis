@@ -161,7 +161,7 @@ selected (click a project card to switch).
   kept as a conflict copy, never lost.
 - A `.flp` with audio recorded inside it (Edison, Slicex) is uploaded whole
 
-enjoy! :)
+## enjoy! :)
   on every save.
 - No installer yet; the exe is the whole app.
 
