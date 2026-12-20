@@ -145,7 +145,8 @@ The gear in the corner.
 - **Notifications:** which ones you want, and whether they show while the
   window is in front. Mute a single project from its ⋯ menu.
 - **Appearance:** colours and text size.
-- **This computer:** start with Windows.
+- **This computer:** **Install** (when Hénōsis still runs from the file you
+  downloaded) and start with Windows.
 - **Advanced:** your own relay, and the console (a strip at the bottom with
   everything the app does, for when something goes wrong).
 
@@ -162,6 +163,9 @@ The gear in the corner.
   that you all run the same version.
 - **"Windows protected your PC"** on first start: click **More info**, then
   **Run anyway**. The app isn't code-signed yet.
+- **Uninstalling:** Windows Settings, Apps, Installed apps, Hénōsis,
+  **Uninstall**. Your projects, their history and your settings stay on the
+  computer, so installing again picks up where you left off.
 - **Antivirus flags the exe, or Smart App Control blocks it:** see
   [If Windows or your antivirus warns you](../README.md#if-windows-or-your-antivirus-warns-you)
   for why, and how to check that your copy is the real one.

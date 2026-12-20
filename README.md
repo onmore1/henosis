@@ -26,8 +26,13 @@ Windows 10 and 11. Tested with FL Studio 2025. Free.
 3. If Windows asks whether Hénōsis may use your network, click **Allow**.
    (It lets a friend on the same Wi-Fi connect directly; over the internet
    it works either way.)
+4. Press **Install** in the bar at the top. Hénōsis copies itself into your
+   user folder (`%LocalAppData%\Programs\Henosis`), with no administrator
+   needed, and puts itself in the Start menu and in Windows Settings, Apps,
+   where you can uninstall it. **Not now** keeps it running from the file
+   you downloaded; Settings, This computer, has **Install** later.
 
-There is nothing to install and no account to make. Hénōsis keeps itself
+There is no account to make. Hénōsis keeps itself
 up to date: a new version is checked against the release's signature and
 installed when no project is open in FL Studio (Settings, Updates, turns
 this off). Everyone in a session should run the same version.
