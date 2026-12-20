@@ -162,8 +162,9 @@ The gear in the corner.
   that you all run the same version.
 - **"Windows protected your PC"** on first start: click **More info**, then
   **Run anyway**. The app isn't code-signed yet.
-- **Antivirus flags the exe:** Go programs that aren't code-signed are
-  sometimes flagged by mistake. You can check the file on VirusTotal.
+- **Antivirus flags the exe, or Smart App Control blocks it:** see
+  [If Windows or your antivirus warns you](../README.md#if-windows-or-your-antivirus-warns-you)
+  for why, and how to check that your copy is the real one.
 
 ## Questions
 

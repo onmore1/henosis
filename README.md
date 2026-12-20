@@ -1,5 +1,9 @@
 # Hénōsis
 
+<p align="center">
+  <img src="screenshots/carousel.gif" alt="Hénōsis: your projects with their history and the chat, a friend editing a project, older saves folded, joining with a code, settings, and the dark theme" width="800">
+</p>
+
 Make FL Studio beats with a friend on two computers, with no zipping and
 sending. You press Ctrl+S, your friend's copy updates by itself. One person
 edits at a time, every save is a version you can go back to, and your samples
@@ -15,7 +19,8 @@ Windows 10 and 11. Tested with FL Studio 2025. Free.
    release](https://github.com/onmore1/henosis/releases/latest).
 2. Double-click it. Windows may say **"Windows protected your PC"**, because
    the app is new and not code-signed yet: click **More info**, then **Run
-   anyway**.
+   anyway**. Why this happens, and what to do if your antivirus complains:
+   [If Windows or your antivirus warns you](#if-windows-or-your-antivirus-warns-you).
 3. If Windows asks whether Hénōsis may use your network, click **Allow**.
    (It lets a friend on the same Wi-Fi connect directly; over the internet
    it works either way.)
@@ -29,6 +34,63 @@ While it runs, Hénōsis sits in the tray next to the clock. Its dot shows the
 state: blue while syncing, amber while you edit in FL Studio, red when it
 can't reach the session. The gear in the window's corner opens Settings:
 notifications, colours, text size, Start with Windows.
+
+## If Windows or your antivirus warns you
+
+Hénōsis is new and not code-signed yet, so Windows and antivirus programs
+don't trust it yet. You may see one of these:
+
+- **"Windows protected your PC"** (SmartScreen) when you first open it:
+  click **More info**, then **Run anyway**.
+- **Your antivirus deletes Henosis.exe, moves it to quarantine or calls it
+  a threat.** Check that your copy is the real one (below), then restore it
+  from quarantine and allow it.
+- **Smart App Control** (Windows 11) blocks it, with no **Run anyway**
+  button. Smart App Control lets an app that isn't signed run only once
+  Microsoft has seen enough people run that exact file, so Hénōsis can't
+  run on those computers until it is signed.
+
+**Check that your copy is the real one:**
+
+1. Download it only from this repository's
+   [Releases](https://github.com/onmore1/henosis/releases/latest) page.
+2. In PowerShell, in the folder with the file, run
+   `Get-FileHash .\Henosis.exe`. The hash must match `sha256` in the
+   release's
+   [latest.json](https://github.com/onmore1/henosis/releases/latest/download/latest.json),
+   the same file Hénōsis's own updater checks against.
+3. If you like, upload the file to [VirusTotal](https://www.virustotal.com)
+   to see what many scanners say about it.
+
+**Why it happens:**
+
+- **It isn't code-signed.** A code-signing certificate puts a checked
+  publisher name on the exe. Without one, SmartScreen can only judge the file
+  by how many people have run it, and every new version starts again from
+  zero ([Microsoft explains it here](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)).
+  A certificate costs money every year; signing is planned.
+- **It's written in Go.** Antivirus programs see far fewer Go programs than
+  C or C++ ones, and the way a Go program is built confuses them. The Go team
+  says these reports are
+  ["almost always a false positive"](https://go.dev/doc/faq#virus).
+- **What it does looks suspicious to a scanner.** It runs in the background
+  with no console window, can start with Windows, opens a network port so a
+  friend can connect, talks to a relay on the internet, downloads its own
+  updates and replaces itself, and reads and uploads the files in your
+  project folders. That is exactly a sync app's job, but scanners that guess
+  from behaviour count each of these against an unknown program.
+
+**What keeps you safe:** an update is installed only if it carries the
+Hénōsis signature and its hash matches the release, so nobody else can push
+an update to you. Your projects go only to the people in your session, and
+the relay can't read them (see
+[How you connect](#how-you-connect-and-what-anyone-else-can-see)).
+
+If your antivirus flags Hénōsis, you can tell its maker it was wrong. For
+Microsoft Defender that's
+[Submit a file for malware analysis](https://www.microsoft.com/en-us/wdsi/filesubmission).
+Please also [open an issue](https://github.com/onmore1/henosis/issues) with
+the name the antivirus gave it.
 
 ## Make a beat together
 
@@ -84,8 +146,8 @@ and friends on the same network or on Tailscale are not affected.
   in it.
 - The friend cannot connect: check that the host's Hénōsis is running and
   that you both have the same version.
-- Your antivirus flags the exe: Go programs that are not code-signed are
-  sometimes flagged by mistake. You can check the file on VirusTotal.
+- Windows or your antivirus warns about the exe: see
+  [If Windows or your antivirus warns you](#if-windows-or-your-antivirus-warns-you).
 
 ## Everything else
 
@@ -162,6 +224,21 @@ selected (click a project card to switch).
 - A `.flp` with audio recorded inside it (Edison, Slicex) is uploaded whole
   on every save.
 - No installer yet; the exe is the whole app.
+- Not code-signed yet, so Windows and some antivirus programs warn about it
+  (see [above](#if-windows-or-your-antivirus-warns-you)).
+
+## Screenshots
+
+| | |
+|:-:|:-:|
+| <img src="screenshots/session-light.png" alt="Your projects, the history of the selected one, and the chat" width="420"> | <img src="screenshots/friend-dark.png" alt="Your friend's window while they edit Night Drive" width="420"> |
+| Your projects, their history and the chat | Your friend's window while they edit |
+| <img src="screenshots/history-light.png" alt="Several saves in a row by one person, folded into one entry and opened" width="420"> | <img src="screenshots/join-light.png" alt="The first screen: start a session or join with a code" width="420"> |
+| Several saves in a row, folded and opened | Start a session or join with a code |
+| <img src="screenshots/settings-light.png" alt="Settings: your picture, the invite code, the people in the session, updates" width="420"> | <img src="screenshots/session-dark.png" alt="The same window in the dark theme" width="420"> |
+| Settings | The dark theme |
+
+The names, projects and pictures are made up.
 
 ## License
 
