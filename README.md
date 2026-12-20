@@ -11,6 +11,8 @@ travel with the project.
 
 Windows 10 and 11. Tested with FL Studio 2025. Free.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E7E52CJS5S)
+
 **[How to use it →](docs/guide.md)** (also under **Help** at the bottom of the app).
 
 ## Get it
@@ -226,6 +228,13 @@ selected (click a project card to switch).
 - No installer yet; the exe is the whole app.
 - Not code-signed yet, so Windows and some antivirus programs warn about it
   (see [above](#if-windows-or-your-antivirus-warns-you)).
+
+## Support Hénōsis
+
+Hénōsis is free and stays free. If it saves you time, you can buy me a
+coffee on Ko-fi:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E7E52CJS5S)
 
 ## Screenshots
 
