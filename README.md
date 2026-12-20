@@ -242,4 +242,5 @@ The names, projects and pictures are made up.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE). The fonts that come with the app are listed, with
+their licences, in [THIRD-PARTY.md](THIRD-PARTY.md).
