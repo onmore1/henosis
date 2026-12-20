@@ -17,20 +17,26 @@ Windows 10 and 11. Tested with FL Studio 2025. Free.
 
 ## Get it
 
-1. Download **Henosis.exe** from the [latest
-   release](https://github.com/onmore1/henosis/releases/latest).
+1. Download **[Henosis-Setup.exe](https://github.com/onmore1/henosis/releases/latest/download/Henosis-Setup.exe)**
+   (from the [latest release](https://github.com/onmore1/henosis/releases/latest)).
 2. Double-click it. Windows may say **"Windows protected your PC"**, because
    the app is new and not code-signed yet: click **More info**, then **Run
    anyway**. Why this happens, and what to do if your antivirus complains:
    [If Windows or your antivirus warns you](#if-windows-or-your-antivirus-warns-you).
-3. If Windows asks whether Hénōsis may use your network, click **Allow**.
+3. Hénōsis installs itself and opens. It goes into your user folder
+   (`%LocalAppData%\Programs\Henosis`), with no administrator needed, and
+   into the Start menu and Windows Settings, Apps, where you can uninstall
+   it. You can delete the file you downloaded.
+4. If Windows asks whether Hénōsis may use your network, click **Allow**.
    (It lets a friend on the same Wi-Fi connect directly; over the internet
    it works either way.)
-4. Press **Install** in the bar at the top. Hénōsis copies itself into your
-   user folder (`%LocalAppData%\Programs\Henosis`), with no administrator
-   needed, and puts itself in the Start menu and in Windows Settings, Apps,
-   where you can uninstall it. **Not now** keeps it running from the file
-   you downloaded; Settings, This computer, has **Install** later.
+
+Already have **Henosis.exe** from an older download? Once it has updated
+itself to 0.9.2, a bar at the top offers **Install** (the **?** next to it
+says what happens). Or run Henosis-Setup.exe: it takes over from the old
+copy.
+**Henosis.exe** is still in every release, for running Hénōsis without
+installing it.
 
 There is no account to make. Hénōsis keeps itself
 up to date: a new version is checked against the release's signature and
@@ -49,7 +55,7 @@ don't trust it yet. You may see one of these:
 
 - **"Windows protected your PC"** (SmartScreen) when you first open it:
   click **More info**, then **Run anyway**.
-- **Your antivirus deletes Henosis.exe, moves it to quarantine or calls it
+- **Your antivirus deletes Henosis-Setup.exe or Henosis.exe, moves it to quarantine or calls it
   a threat.** Check that your copy is the real one (below), then restore it
   from quarantine and allow it.
 - **Smart App Control** (Windows 11) blocks it, with no **Run anyway**
@@ -62,7 +68,8 @@ don't trust it yet. You may see one of these:
 1. Download it only from this repository's
    [Releases](https://github.com/onmore1/henosis/releases/latest) page.
 2. In PowerShell, in the folder with the file, run
-   `Get-FileHash .\Henosis.exe`. The hash must match `sha256` in the
+   `Get-FileHash .\Henosis-Setup.exe` (or `.\Henosis.exe`: they are the
+   same program, with the same hash). It must match `sha256` in the
    release's
    [latest.json](https://github.com/onmore1/henosis/releases/latest/download/latest.json),
    the same file Hénōsis's own updater checks against.
