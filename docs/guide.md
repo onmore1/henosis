@@ -51,14 +51,6 @@ Session → **Leave the session**.
 
 ## The window
 
-```
-✱ Hénōsis                                         you  ⚙
-● Up to date   you, max   Reachable from anywhere   HENA…ABFE  Copy code
-Projects                                   + Add project │ History of Night Drive
-● Night Drive   Up to date          Open  ⋯              │ Add a note to your next save
-   With max   Changed 2 min ago                          │ v3 by max, today 22:10 …
-```
-
 - **The strip at the top** says how sync is going, who is in the session (with
   their pictures), how you are connected, and, on the host, the invite code.
   Press anyone's picture to see it big.
