@@ -2,6 +2,19 @@
 
 The release workflow takes the notes for a version from the section below.
 
+## 0.9.4
+
+### New
+
+- **The spinning logo has motion blur.** The faster it spins, the longer
+  the smear behind it.
+
+### Fixed
+
+- In Mono, the ⋯ menu of the selected project showed its actions in grey,
+  as if they were unavailable, and its switches in capitals. They read
+  normally now, in every colour theme.
+
 ## 0.9.3
 
 ### New
