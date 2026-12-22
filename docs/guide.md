@@ -144,10 +144,11 @@ The gear in the corner.
   chatting are for everyone. *Other ways to connect* holds the addresses friends reach you on
   and adding one by hand (a public IP or a domain, if you forwarded port
   8787).
-- **Updates:** Henosis installs new versions by itself, a few seconds after a
-  save that is being sent has gone; FL Studio can stay open. Turn on *Wait
-  until I close FL Studio* to update only when no project is open, or turn
-  automatic updates off to install with one button. Everyone in a session
+- **Updates:** when a new version is out, a bar at the top offers **Restart
+  now** and a notification tells you. Turn on *Install updates by
+  themselves* and Henosis installs them a few seconds after a save that is
+  being sent has gone (FL Studio can stay open), or, with *Wait until I
+  close FL Studio*, only when no project is open. Everyone in a session
   should run the same version.
 - **Notifications:** which ones you want, and whether they show while the
   window is in front. Mute a single project from its ⋯ menu.

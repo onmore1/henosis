@@ -2,6 +2,27 @@
 
 The release workflow takes the notes for a version from the section below.
 
+## 0.9.5
+
+### Changed
+
+- **Updates wait for you by default.** When a new version is out, a bar at
+  the top says so, with **Restart now**, and a notification tells you (if
+  "An update is ready to install" is on in Settings, Notifications). Nothing
+  restarts by itself any more unless you turn on **Install updates by
+  themselves** in Settings, Updates. This applies to everyone: the old
+  automatic default is not carried over.
+
+- **No scrollbar on the window.** The page still scrolls with the mouse
+  wheel, the keyboard or a touchpad; boxes that scroll inside it get a
+  thin bar in the theme's colours.
+
+### Fixed
+
+- **Check now** said "You have the newest version" when a newer one had
+  just been found. It now says which version is out, and whether it
+  installs itself or waits for Restart now.
+
 ## 0.9.4
 
 ### New
