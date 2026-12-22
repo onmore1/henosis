@@ -1,6 +1,6 @@
-# How to use Hénōsis
+# How to use Henosis
 
-Hénōsis keeps one FL Studio project in sync between you and your friends. You
+Henosis keeps one FL Studio project in sync between you and your friends. You
 press Ctrl+S; everyone else's copy updates by itself. One person edits at a
 time, every save becomes a version you can go back to, and your samples travel
 with the project.
@@ -17,7 +17,7 @@ with the project.
 
 **On the computer that keeps the projects (usually yours):**
 
-1. Open Hénōsis. Click your name at the top right (**Click here to change**)
+1. Open Henosis. Click your name at the top right (**Click here to change**)
    to set the name and picture your friends will see.
 2. Press **Start a session**.
 3. Press **Copy code** in the strip at the top and send the code to your
@@ -26,11 +26,11 @@ with the project.
    the folder onto the window. Projects found in your FL Studio projects folder
    are offered as buttons under the list; one click adds them.
 
-**Your friend:** opens Hénōsis, sets their name the same way, presses **Join
+**Your friend:** opens Henosis, sets their name the same way, presses **Join
 with a code**, pastes the code and presses **Join**. Your projects appear in their `Documents\Henosis` folder.
 
 The session lives on the computer that
-started it, so that computer has to be on with Hénōsis running for the others
+started it, so that computer has to be on with Henosis running for the others
 to sync. Closing the window does not stop the app; it keeps running in the
 tray next to the clock.
 
@@ -39,7 +39,7 @@ sessions**; press **Open**. Use the same name as before to come back as
 yourself. **Start a new session** sets the old one aside (nothing is deleted).
 
 **Connect with a server address and a token** (under the code box) is only for
-people who run their own Hénōsis server. With an invite code you never need it.
+people who run their own Henosis server. With an invite code you never need it.
 
 ## Deleting a session
 
@@ -50,6 +50,11 @@ stay where they are. To get there from inside a session, use Settings →
 Session → **Leave the session**.
 
 ## The window
+
+Henosis opens in a window of its own (with WebView2, which comes with
+Windows 10 and 11). Links open in your browser. Right-click in a text box
+for Cut, Copy, Paste and Select all. Closing the window puts Henosis in
+the tray, where it keeps syncing; the tray icon opens it again.
 
 - **The strip at the top** says how sync is going, who is in the session (with
   their pictures), how you are connected, and, on the host, the invite code.
@@ -65,11 +70,12 @@ Session → **Leave the session**.
     these off to decide yourself when your saves go out or new versions come in.
   - Send changes now, Update now, Sync now.
   - Show in File Explorer, Mute notifications.
-  - Keep old versions… (how many days; the project's owner only).
+  - Rename… (for everyone; the project's owner, and whoever the host lets).
+  - Keep old versions… (how many days; the project's owner and the host).
   - **Stop syncing here**: unlinks the folder on this computer. Your files
     stay, the project stays in the session, and you can download it again from
     *Not on this computer*.
-  - **Remove from Hénōsis** (owner only): takes the project out of the session
+  - **Remove from Henosis** (owner only): takes the project out of the session
     for everyone. Its versions and comments are deleted from the server;
     nobody's files are touched.
 - **Lights:** green up to date, orange you are editing, blue syncing, yellow
@@ -111,6 +117,9 @@ project to switch).
 - Several saves in a row by one person show as one entry: the newest, with
   "*N* earlier saves by *name*" under it. Press it to see them all.
 - **Comment:** pick a version, write, Send. Everyone in the session sees it.
+- **Delete** (if the host lets you) takes an older save and its comments out
+  of the history for everyone. It asks first. The newest save, the project
+  as it is now, can't be deleted.
 - **Restore** brings an older version back as the newest one. Nothing is
   rewritten; the restore is a new version itself. Close the project in FL
   Studio first.
@@ -126,18 +135,26 @@ The gear in the corner.
   square, kept on your computer, and goes with you into every session.
 - **Session:** the full invite code, **Make a new code** (the old code stops
   working for new people), the people in the session, **Stop the session**,
-  **Leave the session**, **Quit Hénōsis**. The host can **Remove** someone,
+  **Leave the session**, **Quit Henosis**. The host can **Remove** someone,
   for a name made by mistake or a friend who left; their saves stay in the
-  history. *Other ways to connect* holds the addresses friends reach you on
+  history. **What friends may do:** the host ticks, for each friend, *Add
+  projects* (on unless the host turns it off), *Rename projects*, *Delete
+  saves* and *Invite people* (a friend who may invite gets **Copy invite
+  code** in the strip at the top). Saving, restoring, commenting and
+  chatting are for everyone. *Other ways to connect* holds the addresses friends reach you on
   and adding one by hand (a public IP or a domain, if you forwarded port
   8787).
-- **Updates:** Hénōsis installs new versions by itself when nothing is open in
-  FL Studio. Turn it off to install with one button instead. Everyone in a
-  session should run the same version.
+- **Updates:** Henosis installs new versions by itself, a few seconds after a
+  save that is being sent has gone; FL Studio can stay open. Turn on *Wait
+  until I close FL Studio* to update only when no project is open, or turn
+  automatic updates off to install with one button. Everyone in a session
+  should run the same version.
 - **Notifications:** which ones you want, and whether they show while the
   window is in front. Mute a single project from its ⋯ menu.
-- **Appearance:** colours and text size.
-- **This computer:** **Install** (when Hénōsis still runs from the file you
+- **Appearance:** colours (Mono, black and white, unless you pick another),
+  text size, and **Animations** (turn them off and nothing in the window
+  moves).
+- **This computer:** **Install** (when Henosis still runs from the file you
   downloaded) and start with Windows.
 - **Advanced:** your own relay, and the console (a strip at the bottom with
   everything the app does, for when something goes wrong).
@@ -151,11 +168,11 @@ The gear in the corner.
   download and lock change; **Copy** puts it on the clipboard. Invite codes
   and tokens never appear in it. The same lines are in
   `%AppData%\Henosis\agent.log`.
-- **A friend can't connect:** check that the host's Hénōsis is running and
+- **A friend can't connect:** check that the host's Henosis is running and
   that you all run the same version.
 - **"Windows protected your PC"** on first start: click **More info**, then
   **Run anyway**. The app isn't code-signed yet.
-- **Uninstalling:** Windows Settings, Apps, Installed apps, Hénōsis,
+- **Uninstalling:** Windows Settings, Apps, Installed apps, Henosis,
   **Uninstall**. Your projects, their history and your settings stay on the
   computer, so installing again picks up where you left off.
 - **Antivirus flags the exe, or Smart App Control blocks it:** see
@@ -169,7 +186,7 @@ versions live on the computer that started the session (Settings, Session
 shows where). Nothing is stored in a cloud.
 
 **Who can see my music?** Only the people in your session. When friends can't
-reach you directly, the traffic goes through the Hénōsis relay encrypted end
+reach you directly, the traffic goes through the Henosis relay encrypted end
 to end; the relay can't read it and keeps nothing. Treat the invite code like
 a password.
 

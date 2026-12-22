@@ -1,6 +1,139 @@
 # Changelog
 
-What changed in each version.
+The release workflow takes the notes for a version from the section below.
+
+## 0.9.3
+
+### New
+
+- **The app is called Henosis now, in plain letters.** Type "henosis" in the
+  Start menu or in Windows Settings, Apps, to find it, no accents needed.
+  An installed copy renames its Start menu entry and its entry in Apps by
+  itself when it updates.
+- **Henosis has a window of its own.** It used to open in a borderless Edge
+  window; now it is a real Henosis window (drawn by WebView2, which comes
+  with Windows 10 and 11), with the Henosis icon in the taskbar. No browser
+  menus, no "View page source" or developer tools, and browser shortcuts
+  like printing do nothing. Links still open in your browser. Text boxes
+  have their own right-click menu: Cut, Copy, Paste, Select all. Closing
+  the window frees its memory; syncing carries on in the tray as before.
+  On a computer without WebView2, Henosis opens in Edge or Chrome like
+  before.
+- **Mono is the default look.** Black and white, in IBM Plex Mono. If you
+  never picked colours, Henosis now looks like this; Dark and the others
+  are a click away in Settings, Appearance, and a theme you picked stays.
+- **Small animations.** The logo spins in when Henosis opens and spins when
+  you press it (press it again and again and it spins faster and faster);
+  the + turns on Start a session and the key wobbles in its lock on Join
+  with a code; the gear turns and Settings rises into place. A project's
+  light pings when a save is sent or a friend's change arrives, new chat
+  messages rise in, Copy code turns into "✓ Copied" for a moment, a
+  deleted save folds away, someone who joins pops into the strip at the
+  top, and the update bar drops in. Settings, Appearance, has an
+  **Animations** switch to turn them all off; nothing moves either if
+  Windows is set to reduce animations.
+- **The host decides what everyone may do.** In Settings, Session, the host
+  ticks for each friend: **Add projects**, **Rename projects**, **Delete
+  saves** and **Invite people**, with a **?** that explains each. Friends
+  see in their own Settings what they may do. Until the host changes
+  anything, friends keep what they could always do: add projects. Saving,
+  restoring, commenting and chatting are for everyone.
+- **Delete a save.** Those the host lets (and the host) get **Delete** next
+  to older saves in the history. It asks first, then takes the save and its
+  comments out of the history for everyone. The newest save, the project as
+  it is now, cannot be deleted.
+- **Rename a project** from its ⋯ menu, for everyone in the session. Its
+  folders keep their names. The project's owner can, and so can those the
+  host lets.
+- **Friends can invite.** Someone the host lets invite people gets **Copy
+  invite code** in the strip at the top.
+- **Updates no longer wait for FL Studio by default.** An update restarts
+  Henosis right away, a few seconds after a save in progress has been sent:
+  FL Studio stays open and your turn to edit outlasts the restart. Settings,
+  Updates, has **Wait until I close FL Studio** for the careful way, with a
+  **?** that weighs the two.
+
+### Fixed
+
+- A **?** explanation near the edge of the window no longer runs off it.
+- The button that confirms deleting something is easy to read in every
+  colour theme: it looks like Cancel, in red.
+
+## 0.9.2
+
+### New
+
+- **Six retro colours** in Settings, Appearance, after old computers:
+  **Mono** (white, thin black lines, one mono font), **Notepad** (old
+  Windows windows with title bars, in the dark), **Dot matrix** (dotted
+  lines and letters made of dots), **Binary** (black, a pixel star, ones and
+  zeros), **Dither** (one bit: black on grey, pixel fonts, checkered
+  shadows, pictures in dots) and **Film** (black ink on a clear sheet, the
+  star in halftone rings, double frames, pixel capitals). Their fonts come
+  inside the app.
+- **An installer.** Releases now come with **Henosis-Setup.exe**: run it and
+  Henosis installs itself for your Windows account and opens. No
+  administrator needed. It goes into your user folder
+  (`%LocalAppData%\Programs\Henosis`), the Start menu and Windows Settings,
+  Apps. It is the same program as Henosis.exe (same SHA-256), which stays
+  for updates and for running Henosis without installing.
+- **Install from the app.** For copies downloaded before there was an
+  installer: while Henosis runs from the file you downloaded, a bar offers
+  **Install**, with a **?** next to it that says what happens and why.
+  Henosis restarts from its new place in a few seconds, with your session,
+  projects and settings as they were. **Not now** hides the bar; Settings,
+  This computer, still has **Install**.
+- **Uninstall** from Windows Settings, Apps, like any other app. Your
+  projects, their history and your settings stay. Once installed, starting
+  a downloaded Henosis.exe or the installer again opens the installed one,
+  updating it first if the download is newer.
+- **Updates say when they happen.** When a new version is out, a bar says
+  so. With nothing open in FL Studio, **Restart now** updates right away.
+  With a project open, Henosis asks first and restarts by itself as soon as
+  you close it, after your last save is sent.
+- **The logo takes you back.** Pressing the Henosis logo or name leaves the
+  session, like **Leave the session** in Settings, after asking, and shows
+  the first screen.
+- **Support us.** A green button with a heart on the first screen and at
+  the top of Settings opens the Ko-fi page, for anyone who wants to chip in.
+
+### Faster
+
+- **Saves arrive in about a second and a half** instead of about 7
+  (measured with three apps). Each app now keeps one question open with
+  the session, "tell me when anything changes", and the session answers the
+  moment a save, a new project or a chat message comes in, also through the
+  relay. And when FL Studio has finished writing a project (the file
+  reaches the length it says it has), Henosis sends it after half a second
+  instead of waiting 2 seconds to be sure.
+- **Quieter when nothing happens.** While news arrives this way, the
+  regular checks slow down to a safety net, so an idle session sends far
+  fewer requests, also through the relay. With a host still on 0.9.1,
+  everything works as before.
+
+### Fixed
+
+- **Updating by hand no longer cuts into your work.** Pressing the button
+  to update used to restart Henosis at once, even with a project open in
+  FL Studio. It now waits until you close the project and your last save
+  is sent.
+
+## 0.9.1
+
+- **A new relay address.** The relay built into the app moved to
+  `henosis-relay.henosis.workers.dev`. Settings now calls it "the built-in
+  relay" instead of showing the address. Update to keep using the relay:
+  older versions can still connect on the same network or over Tailscale.
+- **Sketch colours.** A fourth look in Settings, Appearance, drawn by hand:
+  black ink on white paper with orange marker, boxes and
+  buttons outlined by a pen line that wobbles a little, headings in a marker
+  font, and faint doodles drifting slowly behind. The fonts (Permanent Marker
+  and Patrick Hand) come inside the app.
+- **Files named like Windows devices are refused**, as Windows itself
+  would: `COM¹`, `LPT³.wav`, `CON .wav` (with a space), `CONIN$`. Found by the
+  new tests running on Windows.
+- **Tests run on Windows** on every change, next to Linux, with fuzzing of
+  everything that comes from another computer. See `docs/testing.md`.
 
 ## 0.9.0
 
@@ -33,18 +166,18 @@ What changed in each version.
   it next to your saves and comments. No picture? Your initial on a colour of
   your own.
 - **Help** at the bottom of the window opens the user guide.
-- **Updates install themselves.** When a new version is out, Hénōsis
+- **Updates install themselves.** When a new version is out, Henosis
   downloads it, checks it against the release's signature, and restarts as
   the new version once no project is open in FL Studio and nothing is
   syncing. A version that fails to start is rolled back. You can turn this
   off in Settings and install with one button instead.
-- **Tray icon.** Hénōsis sits in the notification area while it runs. Its
+- **Tray icon.** Henosis sits in the notification area while it runs. Its
   dot shows what is going on (blue syncing, amber editing, red offline), and
   its menu opens the window, toggles Start with Windows, or quits.
 - **Notifications** for the moments that matter: a friend's save arrived,
   it's your turn to edit, someone asks for the project you have open, a
   conflict copy was made, someone joined your session. The first time,
-  Hénōsis asks which ones you want; each kind and each project can be
+  Henosis asks which ones you want; each kind and each project can be
   turned off later.
 - **Settings** (the gear in the corner): updates, notifications, colours,
   text size up to 130%, Start with Windows and the relay, in one place.
@@ -64,14 +197,14 @@ What changed in each version.
 - Fixed: when the owner freed a lock, the holder's app took it straight
   back. The holder is now told and presses Take to edit again.
 - A restore keeps your note ("Restored v20 (alice): back to the old drums").
-- Starting an older copy of Hénōsis by mistake no longer replaces a newer
+- Starting an older copy of Henosis by mistake no longer replaces a newer
   one that is running.
 
 ## 0.8.1
 
 The first version for everyone: download it, double-click, connect.
 
-- **Works out of the box.** The Hénōsis relay is built in, so a friend
+- **Works out of the box.** The Henosis relay is built in, so a friend
   anywhere connects with just the invite code, no Tailscale and no setup.
 - **Encrypted end to end.** Everything that passes through the relay is
   encrypted with keys made from the invite code, and the relay is only told a
@@ -98,14 +231,14 @@ The first version for everyone: download it, double-click, connect.
 
 - **The logo is the app's icon**: on Henosis.exe in File Explorer, on the
   window, and on its taskbar button.
-- After an update, an open Hénōsis window reloads by itself, so it shows the
+- After an update, an open Henosis window reloads by itself, so it shows the
   new version instead of the old one until it is reopened.
 
 ## 0.7.3
 
 - **No more endless "a newer version arrived first".** A project folder that
   was synced in an earlier session kept that session's sync state, so when a
-  project of the same name in a new session used the same folder, Hénōsis
+  project of the same name in a new session used the same folder, Henosis
   retried every few seconds and never synced. The old state is now set aside;
   nothing is lost, and a file that differs is kept as a conflict copy.
 
@@ -129,12 +262,12 @@ The first version for everyone: download it, double-click, connect.
   your computer (a pack in Downloads, say) is copied next to the project file,
   where FL Studio looks for it, and sent with the project. No button to
   remember. A sample that is only on your friend's computer shows as "not on
-  this computer yet" and arrives once Hénōsis runs there.
+  this computer yet" and arrives once Henosis runs there.
 - **A screen while connecting** says what is happening: looking for your
   friend's computer, going through the relay, signing you in.
 - When you start a session, the window says what Windows' network question
   means. Allow is best; Cancel still works, through the relay.
-- If Hénōsis ever crashes, the reason is written to
+- If Henosis ever crashes, the reason is written to
   `%AppData%\Henosis\crash.log`.
 
 ## 0.7.0
@@ -179,13 +312,13 @@ the server and the window are inside it. The zip is the same thing plus the
 command-line tools, the Linux server and the source.
 
 Set up a session: type your name, press **Start a session**, press **Copy
-code** and send the code to your friend. They open Hénōsis, type their name,
+code** and send the code to your friend. They open Henosis, type their name,
 paste the code, press **Join**. Projects then appear on both computers by
 themselves.
 
 New in this version:
 
-- **Remove from Hénōsis** takes a project out of the session for everyone;
+- **Remove from Henosis** takes a project out of the session for everyone;
   nobody's files are deleted. It is separate from **Stop syncing here**, which
   only unlinks the folder on your own computer.
 - The debug console can be dragged taller or shorter, and remembers its size.

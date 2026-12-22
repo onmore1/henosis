@@ -1,7 +1,7 @@
-# Hénōsis
+# Henosis
 
 <p align="center">
-  <img src="screenshots/carousel.gif" alt="Hénōsis: your projects with their history and the chat, a friend editing a project, older saves folded, joining with a code, settings, and the dark theme" width="800">
+  <img src="screenshots/carousel.gif" alt="Henosis: your projects with their history and the chat, a friend editing a project, older saves folded, joining with a code, settings, and the dark theme" width="800">
 </p>
 
 Make FL Studio beats with a friend on two computers, with no zipping and
@@ -23,11 +23,11 @@ Windows 10 and 11. Tested with FL Studio 2025. Free.
    the app is new and not code-signed yet: click **More info**, then **Run
    anyway**. Why this happens, and what to do if your antivirus complains:
    [If Windows or your antivirus warns you](#if-windows-or-your-antivirus-warns-you).
-3. Hénōsis installs itself and opens. It goes into your user folder
+3. Henosis installs itself and opens. It goes into your user folder
    (`%LocalAppData%\Programs\Henosis`), with no administrator needed, and
    into the Start menu and Windows Settings, Apps, where you can uninstall
    it. You can delete the file you downloaded.
-4. If Windows asks whether Hénōsis may use your network, click **Allow**.
+4. If Windows asks whether Henosis may use your network, click **Allow**.
    (It lets a friend on the same Wi-Fi connect directly; over the internet
    it works either way.)
 
@@ -35,22 +35,22 @@ Already have **Henosis.exe** from an older download? Once it has updated
 itself to 0.9.2, a bar at the top offers **Install** (the **?** next to it
 says what happens). Or run Henosis-Setup.exe: it takes over from the old
 copy.
-**Henosis.exe** is still in every release, for running Hénōsis without
+**Henosis.exe** is still in every release, for running Henosis without
 installing it.
 
-There is no account to make. Hénōsis keeps itself
+There is no account to make. Henosis keeps itself
 up to date: a new version is checked against the release's signature and
 installed when no project is open in FL Studio (Settings, Updates, turns
 this off). Everyone in a session should run the same version.
 
-While it runs, Hénōsis sits in the tray next to the clock. Its dot shows the
+While it runs, Henosis sits in the tray next to the clock. Its dot shows the
 state: blue while syncing, amber while you edit in FL Studio, red when it
 can't reach the session. The gear in the window's corner opens Settings:
 notifications, colours, text size, Start with Windows.
 
 ## If Windows or your antivirus warns you
 
-Hénōsis is new and not code-signed yet, so Windows and antivirus programs
+Henosis is new and not code-signed yet, so Windows and antivirus programs
 don't trust it yet. You may see one of these:
 
 - **"Windows protected your PC"** (SmartScreen) when you first open it:
@@ -60,7 +60,7 @@ don't trust it yet. You may see one of these:
   from quarantine and allow it.
 - **Smart App Control** (Windows 11) blocks it, with no **Run anyway**
   button. Smart App Control lets an app that isn't signed run only once
-  Microsoft has seen enough people run that exact file, so Hénōsis can't
+  Microsoft has seen enough people run that exact file, so Henosis can't
   run on those computers until it is signed.
 
 **Check that your copy is the real one:**
@@ -72,7 +72,7 @@ don't trust it yet. You may see one of these:
    same program, with the same hash). It must match `sha256` in the
    release's
    [latest.json](https://github.com/onmore1/henosis/releases/latest/download/latest.json),
-   the same file Hénōsis's own updater checks against.
+   the same file Henosis's own updater checks against.
 3. If you like, upload the file to [VirusTotal](https://www.virustotal.com)
    to see what many scanners say about it.
 
@@ -95,12 +95,12 @@ don't trust it yet. You may see one of these:
   from behaviour count each of these against an unknown program.
 
 **What keeps you safe:** an update is installed only if it carries the
-Hénōsis signature and its hash matches the release, so nobody else can push
+Henosis signature and its hash matches the release, so nobody else can push
 an update to you. Your projects go only to the people in your session, and
 the relay can't read them (see
 [How you connect](#how-you-connect-and-what-anyone-else-can-see)).
 
-If your antivirus flags Hénōsis, you can tell its maker it was wrong. For
+If your antivirus flags Henosis, you can tell its maker it was wrong. For
 Microsoft Defender that's
 [Submit a file for malware analysis](https://www.microsoft.com/en-us/wdsi/filesubmission).
 Please also [open an issue](https://github.com/onmore1/henosis/issues) with
@@ -110,13 +110,13 @@ the name the antivirus gave it.
 
 **You:**
 
-1. Open Hénōsis, type your name, press **Start a session**.
+1. Open Henosis, type your name, press **Start a session**.
 2. Press **Copy code** and send it to your friend (Discord, Telegram,
    anything).
 3. Press **+ Add project** and pick the folder with your `.flp`, or drag the
    folder onto the window.
 
-**Your friend:** opens Hénōsis, types their name, pastes the code, presses
+**Your friend:** opens Henosis, types their name, pastes the code, presses
 **Join your friend**. The project appears in their `Documents\Henosis` folder.
 
 Then just work: open the `.flp` from that folder, make changes, Ctrl+S. While
@@ -124,14 +124,14 @@ one of you has the project open, the other sees "is editing" and can ask for
 a turn.
 
 The session lives on the computer that started it: that computer has to be on
-with Hénōsis running for the others to sync. Closing the window does not stop
-the app; **Quit Hénōsis** in Settings, Session, or in the tray menu, does.
+with Henosis running for the others to sync. Closing the window does not stop
+the app; **Quit Henosis** in Settings, Session, or in the tray menu, does.
 
 ## How you connect, and what anyone else can see
 
-Hénōsis first tries to reach your friend's computer directly (same Wi-Fi, or
+Henosis first tries to reach your friend's computer directly (same Wi-Fi, or
 a private network like Tailscale). When that is not possible, it goes through
-the Hénōsis relay, a small service on Cloudflare that only passes bytes
+the Henosis relay, a small service on Cloudflare that only passes bytes
 between the two apps:
 
 - Everything that goes through the relay is **encrypted end to end**
@@ -158,7 +158,7 @@ and friends on the same network or on Tailscale are not affected.
 - The **Console** (Settings, Advanced, Show the console) shows what the app is doing; **Copy**
   puts it on the clipboard for a report. Invite codes and tokens never appear
   in it.
-- The friend cannot connect: check that the host's Hénōsis is running and
+- The friend cannot connect: check that the host's Henosis is running and
   that you both have the same version.
 - Windows or your antivirus warns about the exe: see
   [If Windows or your antivirus warns you](#if-windows-or-your-antivirus-warns-you).
@@ -172,7 +172,7 @@ Two different things, in each project's ⋯ menu:
 - **Stop syncing here** unlinks that folder from this computer. The files stay
   where they are, the project stays in the session, and you can download it
   again later from "In the session, not on this computer".
-- **Remove from Hénōsis** (only on projects you added) takes the project out
+- **Remove from Henosis** (only on projects you added) takes the project out
   of the session for everyone. Its versions and comments are deleted from the
   server; nobody's files are touched. Your friend's app then says the project
   is no longer available and offers to take it off their list.
@@ -232,7 +232,7 @@ selected (click a project card to switch).
 
 ## Known limits
 
-- Windows only. The app window needs Edge or Chrome (both come with Windows).
+- Windows only. The app window uses WebView2, which comes with Windows 10 and 11 (without it, Edge or Chrome).
 - One person edits a project at a time; a save made while a friend edits is
   kept as a conflict copy, never lost.
 - A `.flp` with audio recorded inside it (Edison, Slicex) is uploaded whole
@@ -241,9 +241,9 @@ selected (click a project card to switch).
 - Not code-signed yet, so Windows and some antivirus programs warn about it
   (see [above](#if-windows-or-your-antivirus-warns-you)).
 
-## Support Hénōsis
+## Support Henosis
 
-Hénōsis is free and stays free. If it saves you time, you can buy me a
+Henosis is free and stays free. If it saves you time, you can buy me a
 coffee on Ko-fi:
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E7E52CJS5S)

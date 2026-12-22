@@ -1,6 +1,6 @@
-# Third-party software in Hénōsis
+# Third-party software in Henosis
 
-Hénōsis.exe includes these fonts, unchanged, for its colours (Settings,
+Henosis.exe includes these fonts, unchanged, for its colours (Settings,
 Appearance): Permanent Marker and Patrick Hand for Sketch; IBM Plex Mono,
 Share Tech Mono, Space Mono, Doto, VT323, Pixelify Sans and Silkscreen for
 Mono, Notepad, Dot matrix, Binary, Dither and Film.
