@@ -2,6 +2,16 @@
 
 The release workflow takes the notes for a version from the section below.
 
+## 0.9.6
+
+### Changed
+
+- **New versions show up sooner.** Henosis looks for one a few seconds
+  after it starts, every time you open its window (from the tray, the
+  Start menu or a notification), and every 3 hours while it runs (every 6
+  before). If it is offline when it looks, it tries again 10 minutes later
+  instead of hours later.
+
 ## 0.9.5
 
 ### Changed
