@@ -2,6 +2,26 @@
 
 The release workflow takes the notes for a version from the section below.
 
+## 0.9.7
+
+### New
+
+- **A star in the corner.** Mono, Dark, Light, Teal and Notepad have the
+  outline of the Henosis star in the bottom right corner, faint, turning
+  very slowly. It stands still when animations are off.
+- **A breathing star in the retro themes.** Binary (pixels, on the first
+  screen), Film (ring dots), Dot matrix (round dots, new) and Dither
+  (checkered pixels, new) have a star made of particles in the bottom
+  right corner that pulses slowly from the middle outward: its particles
+  shrink and grow back, once every six seconds. It stands still when
+  animations are off.
+
+### Removed
+
+- **The Sketch colours.** If you used them, Henosis switches to Mono; pick
+  any other colours in Settings, Appearance. The app is a little smaller
+  without Sketch's two fonts.
+
 ## 0.9.6
 
 ### Changed
