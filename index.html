@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henosis: make FL Studio beats with a friend</title>
+<meta name="description" content="Share FL Studio projects without zipping and sending. Press Ctrl+S and your friend's copy updates by itself. Free, for Windows 10 and 11.">
+<link rel="canonical" href="https://onmore1.github.io/henosis/">
+<meta property="og:title" content="Henosis: make FL Studio beats with a friend">
+<meta property="og:description" content="Press Ctrl+S and your friend's copy updates by itself. Free, for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onmore1.github.io/henosis/">
+<meta property="og:image" content="https://onmore1.github.io/henosis/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:"Patrick Hand";src:url(fonts/PatrickHand-Regular.ttf);font-display:swap}
+@font-face{font-family:"Pencilant";src:url(fonts/Pencilant-Script.ttf);font-display:swap}
+:root{--paper:#fff;--ink:#000;--soft:#4a4a4a;--green:#2ed165;--greendeep:#158a43;--line:3px;--wrap:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.375rem/1.45 "Patrick Hand","Comic Sans MS",cursive;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offset:5px;border-radius:8px}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+h1,h2{font-weight:400;line-height:1.02;margin:0;text-wrap:balance;-webkit-text-stroke:.022em currentColor}
+h1{font-size:clamp(2.9rem,6.4vw,5.1rem)}
+h2{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+p{margin:0;max-width:34em;text-wrap:pretty}
+
+/* the drawings and titles boil like the ads; the app's own screens never do */
+.ink{animation:boil .5s step-end infinite}
+@keyframes boil{0%{filter:url(#b1)}33%{filter:url(#b2)}66%{filter:url(#b3)}}
+.busy .ink,.ink.off{animation:none;filter:url(#b1)}
+
+.box{position:relative;isolation:isolate}
+.box::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,#fff);border:var(--line) solid var(--ink);border-radius:18px 14px 20px 12px/14px 20px 13px 18px;filter:url(#edge)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand .star{width:38px}.brand .word{width:142px}
+nav{display:flex;gap:1.6rem}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center;padding:2.5rem 0 5rem}
+.hero p{margin-top:1.4rem;font-size:1.5rem}
+.get{display:inline-block;margin-top:2rem;padding:.75rem 1.7rem .85rem;font-size:1.75rem;line-height:1.2;color:#fff;text-decoration:none;--fill:#000;transition:transform .12s}
+.get:hover{transform:translateY(-3px) rotate(-.8deg)}.get:active{transform:translateY(2px)}
+.small{font-size:1.2rem!important;color:var(--soft);margin-top:1rem!important}
+
+.stage{position:relative;display:grid;gap:1.4rem}
+.pcs{position:relative;aspect-ratio:100/54}
+.pcs>*{position:absolute}
+.hw{top:29.63%;width:41%}.hwL{left:0}.hwR{right:0}.lap{width:100%}
+.scr{position:absolute;left:19.49%;top:13.62%;width:61.98%;height:48.09%}
+.scr img{position:absolute;left:50%;top:50%;width:37%;max-width:none;transform:translate(-50%,-50%)}
+.pcs .a{left:0;top:29.63%;opacity:0;will-change:transform;pointer-events:none}
+.fly{width:9.4%}.tick{width:6.6%}
+.who{top:89%;width:41%;text-align:center;line-height:1}.wl{left:0}.wr{right:0}
+.talk{display:grid;grid-template-columns:38% 1fr;gap:1rem;align-items:center}
+.keys{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;gap:.7rem;align-items:center;justify-self:start;margin-top:1.1rem}
+.key{padding:.5rem 1.05rem .6rem;font-size:1.7rem;line-height:1.2;transition:transform .08s}
+.key::after{content:"";position:absolute;inset:6px 0 -8px;z-index:-2;background:#000;border-radius:16px;filter:url(#edge)}
+.keys:hover .key{transform:translateY(2px)}.keys:active .key,.down .key{transform:translateY(6px)}
+.say{padding:.95rem 1.25rem 1.05rem;font:400 1.5rem/1.25 "Pencilant","Patrick Hand",cursive;min-height:4.1rem;display:flex;align-items:center}
+.say svg{position:absolute;left:-24px;bottom:18px;width:30px;overflow:visible}
+
+.steps{padding:4.5rem 0}
+.steps ol{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem}
+.steps li{display:grid;align-content:start;grid-template-rows:auto 1fr;grid-template-columns:auto 1fr;gap:0 .9rem}
+.steps .n{font-size:5rem;line-height:.8;grid-row:span 2;-webkit-text-stroke:.03em}
+.steps b{font-weight:400;font-size:1.75rem;line-height:1.15;-webkit-text-stroke:.02em}
+.steps p{margin-top:.4rem;color:var(--soft)}
+
+.look{padding:4rem 0 6rem;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.look .shot{border:2px solid #000;box-shadow:7px 8px 0 #000}
+.look ul{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.15rem}
+.look li{display:grid;grid-template-columns:32px 1fr;gap:.85rem;align-items:start}
+.look li img{margin-top:.15rem}
+
+.themes{--bg:#fff;--fg:#000;background:var(--bg);color:var(--fg);padding:5rem 0 4.5rem;border-block:var(--line) solid #000}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3.5rem;align-items:center}
+.pick{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.7rem}
+.pick button{font:inherit;font-size:1.3rem;line-height:1.2;color:var(--fg);background:none;border:2.5px solid var(--fg);border-radius:13px 10px 14px 9px/10px 14px 9px 13px;padding:.3rem .85rem .4rem;cursor:pointer}
+.pick button:hover{text-decoration:underline;text-decoration-thickness:2px}
+.pick button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pick button:focus-visible{outline-color:var(--fg)}
+.tguy{width:min(270px,62%);margin-top:1.2rem}
+.tshow{display:grid;justify-items:center;gap:1rem}
+.tshow .name{height:74px;width:auto;max-width:90%;object-fit:contain}
+.bump{animation:bump .26s ease-out}
+@keyframes bump{from{transform:scale(1.05)}to{transform:none}}
+
+.safe{padding:6rem 0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.safe p{margin-top:1.1rem}
+.safe ol{margin:1.1rem 0 0;padding-left:1.3em;max-width:32em}.safe li{margin-top:.35rem}
+
+.support{position:relative;isolation:isolate;margin-top:13rem;background:var(--green);border-top:4px solid #000;text-align:center;overflow-x:clip}
+.support .up{position:absolute;z-index:-2;left:50%;bottom:100%;width:min(336px,51.6%);height:0;transform:translateX(-50%)}
+.head{position:absolute;left:0;bottom:0;width:100%;transform:translateY(46.5%);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.near .head{transform:translateY(25%)}.hot .head{transform:translateY(8%)}
+.head .ink{display:block;position:relative}.head img{width:100%}.eyes{position:absolute;inset:0;width:100%;height:100%}
+.paw{position:absolute;z-index:2;width:100px;top:-50px;transform:translateY(16px);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.paw svg{display:block;width:100%}
+.near .paw{transform:none}.hot .paw{transform:translateY(-10px)}.pl{left:calc(50% - 320px)}.pr{left:calc(50% + 220px)}
+.support .in{position:relative;padding:2.4rem 1.25rem 0}.support .in::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green)}
+.support .in>*{position:relative;z-index:1}.support .in>p{margin:.8rem auto 0}
+.give{display:inline-block;margin-top:1.5rem;padding:.7rem 1.8rem .8rem;font-size:1.75rem;line-height:1.2;color:#fff;text-decoration:none;--fill:#000;transition:transform .12s}
+.give:hover{transform:translateY(-3px) rotate(-.8deg)}.give:active{transform:translateY(2px)}
+.support a:focus-visible{outline-color:#000}
+.hrt{position:absolute;z-index:0;width:34px;max-width:none;pointer-events:none;filter:invert(1)}
+footer{display:flex;flex-wrap:wrap;gap:.6rem 2.6rem;justify-content:space-between;width:min(var(--wrap),100%);margin:3.4rem auto 0;padding:1.1rem 0 1.6rem;font-size:1.15rem;text-align:left}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:0;padding:0}footer a{white-space:nowrap}footer p{max-width:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:860px){
+ .hero,.look,.tgrid,.safe{grid-template-columns:minmax(0,1fr)}
+ .hero{gap:3rem;padding:1.2rem 0 3.5rem}
+ .steps{padding:3rem 0}.steps ol{grid-template-columns:1fr;gap:2rem}
+ .look{gap:2.5rem;padding:2rem 0 4rem}
+ .tgrid{gap:2.2rem}.themes{padding:3.5rem 0 1.5rem}
+ .tguy{display:none}.tshow .tguy{display:block;width:210px;margin-top:0}
+ .safe{gap:3rem;padding:4rem 0 0}
+ .support{margin-top:9.5rem}.paw{width:70px;top:-35px}.pl{left:5%}.pr{left:auto;right:5%}
+ footer{justify-content:center;text-align:center;margin-top:2.4rem}footer ul{justify-content:center}
+ nav a:not(:last-child){display:none}
+}
+@media (min-width:861px){.tshow .tguy{display:none}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .ink{filter:url(#b1)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <filter id="b1" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+ <filter id="b2" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+ <filter id="b3" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+ <filter id="edge" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+</svg>
+
+<div class="wrap">
+ <header>
+  <a class="brand" href="#top" aria-label="Henosis"><img class="star" src="img/hstar.webp" alt="" width="263" height="251"><img class="word" src="img/wordmark_ph.webp" alt="" width="613" height="145"></a>
+  <nav><a href="https://github.com/onmore1/henosis/blob/main/docs/guide.md">Guide</a><a href="https://github.com/onmore1/henosis">GitHub</a></nav>
+ </header>
+
+ <main id="top">
+ <section class="hero">
+  <div>
+   <h1 class="ink">Make FL Studio beats with a friend</h1>
+   <p>No zipping, no sending. You press Ctrl+S, and your friend's copy updates by itself in about a second and a half.</p>
+   <a class="get box" href="https://github.com/onmore1/henosis/releases/latest/download/Henosis-Setup.exe">Download for Windows</a>
+   <p class="small">Free, no account. Windows 10 and 11, tested with FL Studio 2025.</p>
+  </div>
+  <div class="stage" id="stage">
+   <div class="pcs" id="pcs">
+    <div class="hw hwL"><img class="lap ink" src="img/laptop_you.webp" alt="" width="313" height="235"><i class="scr"><img src="img/file_main.webp" alt="" width="168" height="215"></i></div>
+    <div class="hw hwR"><img class="lap ink" src="img/laptop_you.webp" alt="" width="313" height="235"></div>
+    <img class="a fly" src="img/file_main.webp" alt="" width="168" height="215"><img class="a tick" src="img/check_small.webp" alt="" width="103" height="90">
+    <span class="who wl">you</span><span class="who wr">your friend</span>
+   </div>
+   <div class="talk">
+    <img class="ink" id="guy" src="img/pointing.webp" alt="" width="480" height="573">
+    <div>
+     <div class="say box"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M29 3 2 24 29 19" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg><span id="line" aria-live="polite">go on, save the project.</span></div>
+     <button class="keys" id="save" type="button" aria-label="Press Ctrl+S to save"><span class="key box">Ctrl</span><span class="key box">S</span></button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="steps">
+  <h2 class="ink">How to start</h2>
+  <ol>
+   <li><span class="n ink" aria-hidden="true">1</span><b>Start a session</b><p>Open Henosis, type your name and drag your project's folder in.</p></li>
+   <li><span class="n ink" aria-hidden="true">2</span><b>Send the code</b><p>Your friend pastes it into their Henosis, and the project shows up on their computer.</p></li>
+   <li><span class="n ink" aria-hidden="true">3</span><b>Make the beat</b><p>Work in FL Studio like always. Every Ctrl+S goes to both of you.</p></li>
+  </ol>
+ </section>
+
+ <section class="look">
+  <img class="shot" src="img/app.webp" alt="The Henosis window: three shared projects, the history of Night Drive with a comment from max, and the chat" width="1960" height="1680" loading="lazy">
+  <div>
+   <h2 class="ink">Keep your saves organized</h2>
+   <ul>
+    <li><img src="img/check_small.webp" alt="" width="103" height="90">Every save is a version you can bring back. They're kept for 3 days, or longer if you choose.</li>
+    <li><img src="img/check_small.webp" alt="" width="103" height="90">Comment on a save, or just talk in the chat.</li>
+    <li><img src="img/check_small.webp" alt="" width="103" height="90">One person edits at a time. You can see who, and ask for a turn.</li>
+    <li><img src="img/check_small.webp" alt="" width="103" height="90">Your samples travel with the project, even ones from other folders.</li>
+   </ul>
+  </div>
+ </section>
+ </main>
+</div>
+
+<section class="themes" id="themes" aria-label="Themes">
+ <div class="wrap tgrid">
+  <div>
+   <h2 class="ink">Pick from 9 themes</h2>
+   <div class="pick" id="pick"></div>
+   <img class="tguy ink" src="img/guy_mono.webp" alt="" width="420" height="574">
+  </div>
+  <div class="tshow">
+   <img class="name" src="img/label_mono.webp" alt="Mono">
+   <img class="card" src="img/card_mono.webp" alt="Henosis's first screen in the Mono theme" width="960" height="914">
+   <img class="tguy ink" src="img/guy_mono.webp" alt="" width="420" height="574">
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <section class="safe">
+  <div>
+   <h2 class="ink">Your beats stay yours</h2>
+   <p>Projects live on the computer that started the session, not in a cloud. That computer has to be on for the others to sync.</p>
+   <p>If your computers can't reach each other directly, the data goes through a relay, encrypted the whole way. The relay can't read it and keeps nothing.</p>
+   <p>Treat the code like a password: anyone who has it can join.</p>
+  </div>
+  <div>
+   <h2 class="ink">Windows will warn you</h2>
+   <p>Henosis is new and not code-signed yet, so Windows may say it protected your PC. To open it:</p>
+   <ol><li>Click <b>More info</b>.</li><li>Click <b>Run anyway</b>.</li></ol>
+   <p><a href="https://github.com/onmore1/henosis#if-windows-or-your-antivirus-warns-you">Why this happens, and how to check your download</a></p>
+  </div>
+ </section>
+</div>
+
+<section class="support" id="support">
+ <div class="up" aria-hidden="true"><div class="head"><span class="ink"><img src="img/face_noeyes.webp" alt="" width="619" height="390"><svg class="eyes" viewBox="0 0 619 390" aria-hidden="true"><g class="eye" style="transform-origin:203px 170px"><circle cx="203" cy="170" r="46" fill="#fff" stroke="#000" stroke-width="11"/><circle class="pu" cx="203" cy="170" r="20"/></g><g class="eye" style="transform-origin:413px 168px"><circle cx="413" cy="168" r="46" fill="#fff" stroke="#000" stroke-width="11"/><circle class="pu" cx="413" cy="168" r="20"/></g></svg></span></div></div>
+ <span class="paw pl" aria-hidden="true"><svg viewBox="0 0 112 104"><path d="M56 6C26 6 9 24 9 52s14 46 47 46 47-18 47-46S86 6 56 6Z" fill="#fff" stroke="#000" stroke-width="7"/></svg></span><span class="paw pr" aria-hidden="true"><svg viewBox="0 0 112 104"><path d="M56 6C26 6 9 24 9 52s14 46 47 46 47-18 47-46S86 6 56 6Z" fill="#fff" stroke="#000" stroke-width="7"/></svg></span>
+ <div class="in">
+  <h2 class="ink">Henosis stays free</h2>
+  <p>If it helps, you can chip in.</p>
+  <a class="give box" href="https://ko-fi.com/E7E52CJS5S">Support us</a>
+  <footer>
+   <ul>
+    <li><a href="https://github.com/onmore1/henosis/releases/latest">Latest version</a></li>
+    <li><a href="https://github.com/onmore1/henosis/blob/main/CHANGELOG.md">What's new</a></li>
+    <li><a href="https://github.com/onmore1/henosis/blob/main/docs/guide.md">Guide</a></li>
+    <li><a href="https://github.com/onmore1/henosis/issues">Report a problem</a></li>
+   </ul>
+   <p>Henosis isn't made by Image-Line. FL Studio is their trademark.</p>
+  </footer>
+ </div>
+</section>
+
+<script>
+(() => {
+ const $ = s => document.querySelector(s), stage = $('#stage'), line = $('#line'), guy = $('#guy');
+ new Image().src = 'img/talking.webp';
+ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ // The save as one toss with a flip. Where everything is depends only on the time, so the flight can't stutter.
+ const toss = (() => {
+  const el = $('#pcs'), q = s => el.querySelector(s), file = q('.fly'), tick = q('.tick'), mine = q('.hwL'), theirs = q('.hwR');
+  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), smooth = p => p * p * (3 - 2 * p), lerp = (a, b, p) => a + (b - a) * p;
+  const back = p => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2, ring = t => t < 0 ? 0 : Math.exp(-8 * t) * Math.cos(24 * t);
+  const from = [20.7, 11.6], to = [79.7, 11.6], up = .13, down = .86;      // places in % of the drawing's width, times in seconds
+  const put = (n, x, y, sx = 1, sy = 1, r = 0) => { const u = el.clientWidth / 100; n.style.opacity = 1; n.style.transform = `translate3d(${x * u}px,${y * u}px,0) translate(-50%,-50%) rotate(${r}deg) scale(${sx},${sy})`; };
+  const bump = (n, y) => { n.style.transform = `translateY(${y * el.clientWidth / 100}px)`; };
+  function draw(t) {
+   file.style.opacity = tick.style.opacity = 0;
+   bump(mine, .8 * ring(t - up)); bump(theirs, 1.1 * ring(t - down));
+   const p = seg(t, up, down);
+   if (t > 0 && p <= 0) { const c = Math.sin(Math.PI * seg(t, 0, .16)); put(file, from[0], from[1] + 1.3 * c, 1 + .16 * c, 1 - .2 * c); }
+   else if (p > 0 && p < 1) { const s = 1 + .18 * Math.sin(Math.PI * p); put(file, lerp(from[0], to[0], p), lerp(from[1], to[1], p) - 72 * p * (1 - p), s, s, 360 * smooth(p)); }
+   else if (p === 1) { const s = .2 * ring(t - down); put(file, to[0], to[1] + 2.4 * s, 1 + s, 1 - s); }
+   const ok = seg(t, .95, 1.19);
+   if (ok > 0) put(tick, to[0], to[1] + .5, back(ok), back(ok));
+  }
+  let raf = 0;
+  addEventListener('resize', () => { if (!raf && file.style.opacity === '1') draw(9); });
+  return {throw() {
+   cancelAnimationFrame(raf);
+   if (calm) { draw(9); return; }
+   let start; document.body.classList.add('busy');       // the wobble waits while something flies
+   const step = now => { start ??= now; const t = (now - start) / 1000; draw(t); if (t < 1.4) raf = requestAnimationFrame(step); else { raf = 0; draw(9); document.body.classList.remove('busy'); } };
+   raf = requestAnimationFrame(step);
+  }, draw};
+ })();
+
+ let timers = [];
+ const say = (t, pose) => { line.textContent = t; guy.src = `img/${pose}.webp`; };
+ function save() {
+  timers.forEach(clearTimeout);
+  say('there it goes...', 'pointing'); stage.classList.add('down'); toss.throw();
+  timers = [setTimeout(() => stage.classList.remove('down'), 160),
+            setTimeout(() => say('done. your friend has it.', 'talking'), calm ? 0 : 1050),
+            setTimeout(() => say('go on, save again.', 'pointing'), 5200)];
+ }
+ $('#save').addEventListener('click', save);
+ // the real keys work too, while the demo is on screen
+ let seen = false;
+ new IntersectionObserver(e => { seen = e[0].isIntersecting; }, {threshold: .4}).observe(stage);
+ addEventListener('keydown', e => { if (seen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!e.repeat) save(); } });
+
+ const T = {mono:['Mono','#ffffff','#000'],dark:['Dark','#15161b','#f2f2f5'],light:['Light','#f6f8fb','#16223a'],teal:['Teal','#2a2c32','#eef2f2'],notepad:['Notepad','#191a1b','#ececea'],dots:['Dot matrix','#eceeed','#141414'],binary:['Binary','#000000','#fff'],dither:['Dither','#d9d9d9','#000'],film:['Film','#eaecea','#111']};
+ const sec = $('#themes'), pick = $('#pick'), name = sec.querySelector('.name'), card = sec.querySelector('.card'), guys = sec.querySelectorAll('.tguy');
+ let want = 'mono';
+ async function show(k) {
+  want = k;
+  const load = f => { const i = new Image(); i.src = `img/${f}_${k}.webp`; return i.decode().catch(() => {}); };
+  await Promise.all(['label', 'card', 'guy'].map(load));
+  if (want !== k) return;
+  sec.style.setProperty('--bg', T[k][1]); sec.style.setProperty('--fg', T[k][2]);
+  name.src = `img/label_${k}.webp`; name.alt = T[k][0];
+  card.src = `img/card_${k}.webp`; card.alt = `Henosis's first screen in the ${T[k][0]} theme`;
+  guys.forEach(g => { g.src = `img/guy_${k}.webp`; });
+  pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump');
+ }
+ for (const k in T) { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = T[k][0]; b.setAttribute('aria-pressed', k === 'mono'); b.onclick = () => show(k); pick.append(b); }
+
+ // the smiley hides, watches the mouse, and comes up near the button; without a mouse it looks at the button
+ {
+  const s = $('#support'), give = s.querySelector('.give'), eyes = s.querySelector('.eyes'), pupils = s.querySelectorAll('.pu');
+  let mouse = null, look = [0, 0], on = false, puffs;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = [e.clientX, e.clientY]; });
+  document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
+  const watch = () => {
+   if (!on) return;
+   const r = eyes.getBoundingClientRect(), g = give.getBoundingClientRect(), [x, y] = mouse ?? [g.left + g.width / 2, g.top];
+   const dx = x - r.left - r.width / 2, dy = y - r.top - r.height * .43, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 140) * 17;
+   look = [look[0] + (dx / d * k - look[0]) * .18, look[1] + (dy / d * k - look[1]) * .18];
+   pupils.forEach(p => p.setAttribute('transform', `translate(${look[0].toFixed(2)} ${look[1].toFixed(2)})`));
+   s.classList.toggle('near', !mouse || Math.hypot(x - g.left - g.width / 2, y - g.top - g.height / 2) < 340);
+   requestAnimationFrame(watch);
+  };
+  new IntersectionObserver(e => { const v = e.at(-1).isIntersecting; if (v && !on) { on = true; watch(); } on = v; }).observe(s);
+  if (!calm) setInterval(() => on && s.querySelectorAll('.eye').forEach(e => e.animate([{transform: 'scaleY(1)'}, {transform: 'scaleY(.08)'}, {transform: 'scaleY(1)'}], {duration: 170})), 3400);
+  const puff = () => {
+   const m = new Image(), a = give.getBoundingClientRect(), b = s.getBoundingClientRect(), w = Math.random() * 160 - 80;
+   m.src = 'img/heart_full.webp'; m.alt = ''; m.className = 'hrt'; m.style.left = a.left - b.left + Math.random() * a.width + 'px'; m.style.top = a.top - b.top + 'px'; s.append(m);
+   m.animate([{transform: 'translate(-50%,0) scale(0)', opacity: 1}, {transform: `translate(${w * .4}px,-60px) scale(1) rotate(${w * .3}deg)`, opacity: 1, offset: .4}, {transform: `translate(${w}px,-170px) scale(.8) rotate(${w * .6}deg)`, opacity: 0}], {duration: 1400, easing: 'ease-out'}).onfinish = () => m.remove();
+  };
+  const hot = v => { s.classList.toggle('hot', v); clearInterval(puffs); if (v && !calm) { puff(); puffs = setInterval(puff, 240); } };
+  give.addEventListener('pointerenter', () => hot(true)); give.addEventListener('pointerleave', () => hot(false));
+  give.addEventListener('focus', () => s.classList.add('hot')); give.addEventListener('blur', () => hot(false));
+ }
+
+ // only boil what is on screen
+ const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+ document.querySelectorAll('.ink').forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
