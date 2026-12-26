@@ -1,7 +1,7 @@
 # Henosis
 
 <p align="center">
-  <img src="screenshots/carousel.gif" alt="Henosis: your projects with their history and the chat, a friend editing a project, older saves folded, joining with a code, settings, and the dark theme" width="800">
+  <a href="https://onmore1.github.io/henosis/"><img src="screenshots/carousel.gif" alt="Henosis: your projects with their history and the chat, a friend editing a project, older saves unfolded, joining with a code, settings, and the Dark, Notepad and Binary themes" width="800"></a>
 </p>
 
 Make FL Studio beats with a friend on two computers, with no zipping and
@@ -12,6 +12,8 @@ travel with the project.
 Windows 10 and 11. Tested with FL Studio 2025. Free.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E7E52CJS5S)
+
+**[Website](https://onmore1.github.io/henosis/)**
 
 **[How to use it →](docs/guide.md)** (also under **Help** at the bottom of the app).
 
@@ -38,10 +40,11 @@ copy.
 **Henosis.exe** is still in every release, for running Henosis without
 installing it.
 
-There is no account to make. Henosis keeps itself
-up to date: a new version is checked against the release's signature and
-installed when no project is open in FL Studio (Settings, Updates, turns
-this off). Everyone in a session should run the same version.
+There is no account to make. When a new version is out, a bar at the top
+offers **Restart now**; Henosis checks it against the release's signature
+before installing it. To have new versions installed for you, turn on
+**Install updates by themselves** in Settings, Updates. Everyone in a session
+should run the same version.
 
 While it runs, Henosis sits in the tray next to the clock. Its dot shows the
 state: blue while syncing, amber while you edit in FL Studio, red when it
@@ -237,7 +240,6 @@ selected (click a project card to switch).
   kept as a conflict copy, never lost.
 - A `.flp` with audio recorded inside it (Edison, Slicex) is uploaded whole
   on every save.
-- No installer yet; the exe is the whole app.
 - Not code-signed yet, so Windows and some antivirus programs warn about it
   (see [above](#if-windows-or-your-antivirus-warns-you)).
 
@@ -252,12 +254,14 @@ coffee on Ko-fi:
 
 | | |
 |:-:|:-:|
-| <img src="screenshots/session-light.png" alt="Your projects, the history of the selected one, and the chat" width="420"> | <img src="screenshots/friend-dark.png" alt="Your friend's window while they edit Night Drive" width="420"> |
-| Your projects, their history and the chat | Your friend's window while they edit |
-| <img src="screenshots/history-light.png" alt="Several saves in a row by one person, folded into one entry and opened" width="420"> | <img src="screenshots/join-light.png" alt="The first screen: start a session or join with a code" width="420"> |
-| Several saves in a row, folded and opened | Start a session or join with a code |
-| <img src="screenshots/settings-light.png" alt="Settings: your picture, the invite code, the people in the session, updates" width="420"> | <img src="screenshots/session-dark.png" alt="The same window in the dark theme" width="420"> |
-| Settings | The dark theme |
+| <img src="screenshots/session.png" alt="Your projects, the history of the selected one, and the chat" width="420"> | <img src="screenshots/editing.png" alt="A project card that says max is editing right now" width="420"> |
+| Your projects, their history and the chat | A friend is editing, so the project waits for them |
+| <img src="screenshots/history.png" alt="Several saves in a row by one person, unfolded into a list" width="420"> | <img src="screenshots/join.png" alt="The first screen: start a session or join with a code" width="420"> |
+| Several saves in a row, unfolded | Start a session or join with a code |
+| <img src="screenshots/settings.png" alt="Settings: the invite code, the people in the session and what they may do, updates" width="420"> | <img src="screenshots/theme-dark.png" alt="The window of a friend who is editing, in the Dark theme" width="420"> |
+| Settings | Your friend's window while they edit, in Dark |
+| <img src="screenshots/theme-notepad.png" alt="The same window in the Notepad theme" width="420"> | <img src="screenshots/theme-binary.png" alt="The same window in the Binary theme" width="420"> |
+| Notepad | Binary |
 
 The names, projects and pictures are made up.
 
